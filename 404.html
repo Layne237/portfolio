@@ -3,14 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — Page Not Found</title>
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
+  <title>404 — Page Not Found | Song Martin</title>
+  <meta name="description" content="The requested page is not part of this portfolio.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <style>
+    .not-found {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .not-found-card {
+      max-width: 34rem;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: rgba(17, 24, 35, 0.8);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+    }
+    .not-found-card p:first-child {
+      color: var(--accent);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+    }
+    .not-found h1 {
+      margin: 1rem 0 0;
+      font-size: clamp(4rem, 14vw, 8rem);
+      background: linear-gradient(100deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .not-found-card > p:last-of-type {
+      margin: 1rem 0 2rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>404 — page not found</h1>
-    <p><a href="/">Back to home</a></p>
+  <main class="container not-found">
+    <div class="not-found-card">
+      <p>$ cd /requested-page</p>
+      <h1>404</h1>
+      <p>This route does not exist in the portfolio. The projects and labs are still where you left them.</p>
+      <a class="btn btn-primary" href="/">Back to home →</a>
+    </div>
   </main>
 </body>
 </html>

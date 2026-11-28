@@ -1,8 +1,7 @@
-/* Design tokens: colors, font stacks, spacing and radii. */
-
 :root {
   --bg: #0A0E14;
   --surface: #111823;
+  --surface-strong: #162130;
   --border: #1F2A37;
   --primary: #00E5FF;
   --accent: #39FF88;
@@ -22,10 +21,17 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
+  --space-9: 6rem;
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
   --radius-full: 9999px;
+
+  --container: 1180px;
+  --header-height: 72px;
+  --shadow-glow: 0 0 40px rgba(0, 229, 255, 0.12);
+  --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --transition: 220ms ease;
 }

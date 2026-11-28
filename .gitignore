@@ -4,3 +4,6 @@ Thumbs.db
 .vercel/
 node_modules/
 *.log
+
+assets/img/profile.jpg
+assets/cv/Martin CV.pdf

@@ -1,5 +1,104 @@
-/* Animation and transition styles. */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes glitch-top {
+  0%, 100% { clip-path: inset(0 0 72% 0); transform: translate(0); }
+  25% { clip-path: inset(12% 0 60% 0); transform: translate(-3px, -1px); }
+  50% { clip-path: inset(35% 0 45% 0); transform: translate(3px, 1px); }
+  75% { clip-path: inset(5% 0 78% 0); transform: translate(-2px, 2px); }
+}
+
+@keyframes glitch-bottom {
+  0%, 100% { clip-path: inset(72% 0 0 0); transform: translate(0); }
+  25% { clip-path: inset(60% 0 12% 0); transform: translate(3px, 1px); }
+  50% { clip-path: inset(46% 0 34% 0); transform: translate(-3px, -1px); }
+  75% { clip-path: inset(78% 0 5% 0); transform: translate(2px, -2px); }
+}
+
+.js-ready .reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 600ms ease var(--reveal-delay, 0ms), transform 600ms ease var(--reveal-delay, 0ms);
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.project-card.reveal.is-visible.is-tilting {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 90ms ease-out;
+}
+
+.hero-title[data-glitch]::before,
+.hero-title[data-glitch]::after {
+  content: attr(data-glitch);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-title[data-glitch]::before {
+  color: var(--primary);
+}
+
+.hero-title[data-glitch]::after {
+  color: var(--secondary);
+}
+
+.hero-title[data-glitch]:hover::before {
+  opacity: 0.8;
+  animation: glitch-top 300ms steps(2, end);
+}
+
+.hero-title[data-glitch]:hover::after {
+  opacity: 0.8;
+  animation: glitch-bottom 300ms steps(2, end);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  /* TODO: disable or simplify animations for reduced-motion users. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-ready .reveal,
+  .js-ready .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .project-card.reveal.is-visible.is-tilting {
+    transform: none;
+  }
+
+  .caret,
+  .scroll-hint span {
+    animation: none;
+  }
+
+  .hero-title[data-glitch]::before,
+  .hero-title[data-glitch]::after {
+    display: none;
+  }
+
+  .timeline::before {
+    transform: scaleY(1);
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }
