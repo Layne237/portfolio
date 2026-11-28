@@ -1,0 +1,5 @@
+/* Animation and transition styles. */
+
+@media (prefers-reduced-motion: reduce) {
+  /* TODO: disable or simplify animations for reduced-motion users. */
+}
