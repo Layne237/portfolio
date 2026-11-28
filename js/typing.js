@@ -1,21 +1,20 @@
-import { site } from './data.js';
+import { site, contentFr } from './data.js';
+import { getLanguage } from './i18n.js';
 
 export function initTyping() {
   const target = document.getElementById('typing-role');
   if (!target) return;
-  const roles = site.roles;
-  if (!roles.length) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    target.textContent = roles[0];
-    return;
-  }
 
   let roleIndex = 0;
   let charIndex = 0;
   let deleting = false;
+  let timer = 0;
+
+  const roles = () => (getLanguage() === 'fr' ? contentFr.site.roles : site.roles);
 
   const tick = () => {
-    const role = roles[roleIndex];
+    const list = roles();
+    const role = list[roleIndex % list.length];
     charIndex += deleting ? -1 : 1;
     target.textContent = role.slice(0, charIndex);
 
@@ -25,11 +24,22 @@ export function initTyping() {
       delay = 1800;
     } else if (deleting && charIndex === 0) {
       deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
+      roleIndex = (roleIndex + 1) % list.length;
       delay = 350;
     }
-    window.setTimeout(tick, delay);
+    timer = window.setTimeout(tick, delay);
   };
 
-  window.setTimeout(tick, 500);
+  const start = () => {
+    window.clearTimeout(timer);
+    roleIndex = 0;
+    charIndex = 0;
+    deleting = false;
+    target.textContent = roles()[0];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = window.setTimeout(tick, 500);
+  };
+
+  start();
+  window.addEventListener('portfolio:languagechange', start);
 }

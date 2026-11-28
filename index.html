@@ -36,7 +36,7 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#home">Skip to content</a>
+  <a class="skip-link" href="#home" data-i18n="skip">Skip to content</a>
 
   <div class="boot-screen" id="boot" aria-hidden="true">
     <div class="boot-card terminal-chrome">
@@ -52,15 +52,21 @@
         <span class="brand-name">Song Martin<span class="brand-dot">.</span></span>
       </a>
 
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <a href="#home" data-nav="home">Home</a>
-        <a href="#about" data-nav="about">About</a>
-        <a href="#skills" data-nav="skills">Skills</a>
-        <a href="#projects" data-nav="projects">Projects</a>
-        <a href="#labs" data-nav="labs">Labs</a>
-        <a href="#journey" data-nav="journey">Journey</a>
-        <a href="#contact" data-nav="contact" class="nav-contact">Contact</a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-i18n-aria="navLabel">
+        <a href="#home" data-nav="home" data-i18n="navHome">Home</a>
+        <a href="#about" data-nav="about" data-i18n="navAbout">About</a>
+        <a href="#skills" data-nav="skills" data-i18n="navSkills">Skills</a>
+        <a href="#projects" data-nav="projects" data-i18n="navProjects">Projects</a>
+        <a href="#labs" data-nav="labs" data-i18n="navLabs">Labs</a>
+        <a href="#journey" data-nav="journey" data-i18n="navJourney">Journey</a>
+        <a href="#contact" data-nav="contact" class="nav-contact" data-i18n="navContact">Contact</a>
       </nav>
+
+      <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
 
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
         <span></span><span></span><span></span>
@@ -75,18 +81,18 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="status-dot"></span> Status: open to internships and collaborations</p>
+          <p class="eyebrow reveal"><span class="status-dot"></span> <span data-i18n="heroStatus">Status: open to internships and collaborations</span></p>
           <h1 class="hero-title reveal" id="hero-title" data-glitch="Song Martin Ariel Eudes">Song Martin<br><span class="text-gradient">Ariel Eudes</span></h1>
           <p class="hero-role reveal"><span class="prompt">&gt;</span> <span id="typing-role" aria-live="polite">Full-stack developer</span><span class="caret" aria-hidden="true"></span></p>
-          <p class="hero-positioning reveal">Full-stack &amp; mobile developer building secure, cloud-ready products for Africa.</p>
+          <p class="hero-positioning reveal" data-i18n="heroPositioning">Full-stack &amp; mobile developer building secure, cloud-ready products for Africa.</p>
           <div class="hero-actions reveal">
-            <a class="btn btn-primary magnetic" href="#projects">View projects <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost magnetic" href="#contact">Contact me <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary magnetic" href="#projects"><span data-i18n="heroViewProjects">View projects</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost magnetic" href="#contact"><span data-i18n="heroContact">Contact me</span> <span aria-hidden="true">→</span></a>
           </div>
           <ul class="social-list reveal" aria-label="Social links">
-            <li><a class="social-link" href="https://github.com/Layne237" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a></li>
-            <li><a class="social-link" href="https://www.linkedin.com/in/martin-song-5356193a0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.64h.05A4.17 4.17 0 0 1 16.4 8.7c3.05 0 3.6 2 3.6 4.6V21h-4v-6.7c0-1.6-.03-3.65-2.23-3.65-2.24 0-2.58 1.74-2.58 3.53V21H9V9Z"/></svg><span>LinkedIn</span></a></li>
-            <li><a class="social-link" href="mailto:martinsong564@gmail.com" aria-label="Email Song Martin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm2.2 2L12 12.6 18.8 7H5.2Zm14.8 1.7-7 5.1a1 1 0 0 1-1.2 0l-7-5.1V17h15V8.7Z"/></svg><span>Email</span></a></li>
+            <li><a class="social-link" href="https://github.com/Layne237" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" data-i18n-aria="heroGithubAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a></li>
+            <li><a class="social-link" href="https://www.linkedin.com/in/martin-song-5356193a0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" data-i18n-aria="heroLinkedinAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.64h.05A4.17 4.17 0 0 1 16.4 8.7c3.05 0 3.6 2 3.6 4.6V21h-4v-6.7c0-1.6-.03-3.65-2.23-3.65-2.24 0-2.58 1.74-2.58 3.53V21H9V9Z"/></svg><span>LinkedIn</span></a></li>
+            <li><a class="social-link" href="mailto:martinsong564@gmail.com" aria-label="Email Song Martin" data-i18n-aria="heroEmailAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm2.2 2L12 12.6 18.8 7H5.2Zm14.8 1.7-7 5.1a1 1 0 0 1-1.2 0l-7-5.1V17h15V8.7Z"/></svg><span data-i18n="heroEmail">Email</span></a></li>
           </ul>
         </div>
 
@@ -100,21 +106,21 @@
             <div class="portrait-ring" aria-hidden="true"></div>
           </div>
           <div class="portrait-badge terminal-chrome">
-            <p class="badge-label">$ whoami</p>
-            <p><span class="text-accent">song</span> — full-stack &amp; mobile</p>
-            <p><span class="text-muted">location:</span> Douala, CM</p>
+            <p class="badge-label" data-i18n="heroWhoami">$ whoami</p>
+            <p><span class="text-accent">song</span> — <span data-i18n="heroRoleLine">full-stack &amp; mobile</span></p>
+            <p><span class="text-muted" data-i18n="heroLocation">location:</span> Douala, CM</p>
           </div>
         </div>
       </div>
-      <a class="scroll-hint" href="#about" aria-label="Scroll to about section"><span aria-hidden="true">↓</span> scroll</a>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to about section" data-i18n-aria="scrollHintAria"><span aria-hidden="true">↓</span> <span data-i18n="heroScroll">scroll</span></a>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
         <header class="section-head reveal">
           <p class="section-prompt">~/about $</p>
-          <h2 id="about-title">About <span class="text-gradient">me</span></h2>
-          <p class="section-lede">A short, honest snapshot of what I build and where I fit.</p>
+          <h2 id="about-title"><span data-i18n="aboutTitleA">About</span> <span class="text-gradient" data-i18n="aboutTitleB">me</span></h2>
+          <p class="section-lede" data-i18n="aboutLede">A short, honest snapshot of what I build and where I fit.</p>
         </header>
         <div class="about-grid">
           <article class="terminal-card reveal" aria-label="Terminal profile card">
@@ -125,23 +131,23 @@
               <p><span class="prompt">visitor@portfolio:~$</span> whoami</p>
               <p class="terminal-output">Song Martin Ariel Eudes</p>
               <p><span class="prompt">visitor@portfolio:~$</span> cat role.txt</p>
-              <p class="terminal-output">Full-stack &amp; mobile developer · cloud &amp; security</p>
+              <p class="terminal-output" data-i18n="terminalRole">Full-stack &amp; mobile developer · cloud &amp; security</p>
               <p><span class="prompt">visitor@portfolio:~$</span> cat location.txt</p>
-              <p class="terminal-output">Douala, Cameroon · open to remote</p>
+              <p class="terminal-output" data-i18n="terminalLocation">Douala, Cameroon · open to remote</p>
               <p><span class="prompt">visitor@portfolio:~$</span> <span class="caret"></span></p>
             </div>
           </article>
           <div class="about-content reveal">
             <p class="about-bio" id="about-bio"></p>
             <div class="about-links">
-              <a class="btn btn-ghost" href="assets/cv/Song-Martin-CV.pdf" target="_blank" rel="noopener noreferrer">Download public CV <span aria-hidden="true">↓</span></a>
-              <p class="about-note">Personal identifiers removed from the public version.</p>
+              <a class="btn btn-ghost" href="assets/cv/Song-Martin-CV.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="cvDownload">Download public CV</span> <span aria-hidden="true">↓</span></a>
+              <p class="about-note" data-i18n="cvNote">Personal identifiers removed from the public version.</p>
             </div>
             <article class="education-card reveal" aria-label="Education">
-              <p class="card-kicker">Education</p>
-              <h3>B.Tech Computer Science Engineering</h3>
-              <p>IUC Douala · 3rd year</p>
-              <p class="text-muted">Coursework: C programming, web technologies, databases, networks.</p>
+              <p class="card-kicker" data-i18n="education">Education</p>
+              <h3 data-i18n="educationDegree">B.Tech Computer Science Engineering</h3>
+              <p data-i18n="educationYear">IUC Douala · 3rd year</p>
+              <p class="text-muted" data-i18n="coursework">Coursework: C programming, web technologies, databases, networks.</p>
             </article>
           </div>
         </div>
@@ -153,11 +159,11 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-prompt">~/skills $</p>
-          <h2 id="skills-title">Skills <span class="text-gradient">matrix</span></h2>
-          <p class="section-lede">Evidence levels instead of percentages: Practical, Academic and Learning.</p>
+          <h2 id="skills-title"><span data-i18n="skillsTitleA">Skills</span> <span class="text-gradient" data-i18n="skillsTitleB">matrix</span></h2>
+          <p class="section-lede" data-i18n="skillsLede">Evidence levels instead of percentages: Practical, Academic and Learning.</p>
         </header>
         <div class="skills-grid" id="skills-grid"></div>
-        <p class="legend reveal"><span class="legend-dot evidence-practical"></span> Practical <span class="legend-dot evidence-academic"></span> Academic <span class="legend-dot evidence-learning"></span> Learning · hover or focus a skill to see where it was used.</p>
+        <p class="legend reveal"><span class="legend-dot evidence-practical"></span> <span data-i18n="legendPractical">Practical</span> <span class="legend-dot evidence-academic"></span> <span data-i18n="legendAcademic">Academic</span> <span class="legend-dot evidence-learning"></span> <span data-i18n="legendLearning">Learning</span> · <span data-i18n="legendHint">hover or focus a skill to see where it was used.</span></p>
       </div>
     </section>
 
@@ -165,14 +171,14 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-prompt">~/projects $</p>
-          <h2 id="projects-title">Featured <span class="text-gradient">work</span></h2>
-          <p class="section-lede">Eight projects with the role, stack, status and links I can share. Open a card for the full case note.</p>
+          <h2 id="projects-title"><span data-i18n="projectsTitleA">Featured</span> <span class="text-gradient" data-i18n="projectsTitleB">work</span></h2>
+          <p class="section-lede" data-i18n="projectsLede">Eight projects with the role, stack, status and links I can share. Open a card for the full case note.</p>
         </header>
         <div class="filter-bar reveal" id="filter-bar" role="group" aria-label="Filter projects by category"></div>
         <div class="project-grid" id="featured-projects"></div>
         <div class="grid-heading reveal">
-          <h3>More from the archive</h3>
-          <p class="text-muted">Smaller projects and anonymised client work. Private means no code is public.</p>
+          <h3 data-i18n="archiveTitle">More from the archive</h3>
+          <p class="text-muted" data-i18n="archiveLede">Smaller projects and anonymised client work. Private means no code is public.</p>
         </div>
         <div class="project-grid project-grid-small" id="archive-projects"></div>
       </div>
@@ -182,8 +188,8 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-prompt">~/labs $</p>
-          <h2 id="labs-title">Infrastructure <span class="text-gradient">&amp; security labs</span></h2>
-          <p class="section-lede">Hands-on environments where I practise networking, deployment and monitoring.</p>
+          <h2 id="labs-title"><span data-i18n="labsTitleA">Infrastructure</span> <span class="text-gradient" data-i18n="labsTitleB">&amp; security labs</span></h2>
+          <p class="section-lede" data-i18n="labsLede">Hands-on environments where I practise networking, deployment and monitoring.</p>
         </header>
         <div class="labs-grid" id="labs-grid"></div>
       </div>
@@ -193,8 +199,8 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-prompt">~/journey $</p>
-          <h2 id="journey-title">Experience <span class="text-gradient">&amp; events</span></h2>
-          <p class="section-lede">Internship, contests, leadership and community work in one timeline.</p>
+          <h2 id="journey-title"><span data-i18n="journeyTitleA">Experience</span> <span class="text-gradient" data-i18n="journeyTitleB">&amp; events</span></h2>
+          <p class="section-lede" data-i18n="journeyLede">Internship, contests, leadership and community work in one timeline.</p>
         </header>
         <div class="timeline" id="timeline"></div>
       </div>
@@ -204,36 +210,36 @@
       <div class="container contact-grid">
         <div class="contact-intro reveal">
           <p class="section-prompt">~/contact $</p>
-          <h2 id="contact-title">Let's build <span class="text-gradient">something</span></h2>
-          <p>Internships, freelance work and hackathon teams are welcome. Tell me what you need and I will reply as soon as I can.</p>
+          <h2 id="contact-title"><span data-i18n="contactTitleA">Let's build</span> <span class="text-gradient" data-i18n="contactTitleB">something</span></h2>
+          <p data-i18n="contactLede">Internships, freelance work and hackathon teams are welcome. Tell me what you need and I will reply as soon as I can.</p>
           <ul class="contact-list">
-            <li><span class="contact-label">Email</span><a href="mailto:martinsong564@gmail.com">martinsong564@gmail.com</a></li>
-            <li><span class="contact-label">GitHub</span><a href="https://github.com/Layne237" target="_blank" rel="noopener noreferrer">github.com/Layne237</a></li>
-            <li><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/martin-song-5356193a0/" target="_blank" rel="noopener noreferrer">linkedin.com/in/martin-song-5356193a0</a></li>
-            <li><span class="contact-label">Location</span><span>Douala, Cameroon · remote</span></li>
+            <li><span class="contact-label" data-i18n="contactEmailLabel">Email</span><a href="mailto:martinsong564@gmail.com">martinsong564@gmail.com</a></li>
+            <li><span class="contact-label" data-i18n="contactGithubLabel">GitHub</span><a href="https://github.com/Layne237" target="_blank" rel="noopener noreferrer">github.com/Layne237</a></li>
+            <li><span class="contact-label" data-i18n="contactLinkedinLabel">LinkedIn</span><a href="https://www.linkedin.com/in/martin-song-5356193a0/" target="_blank" rel="noopener noreferrer">linkedin.com/in/martin-song-5356193a0</a></li>
+            <li><span class="contact-label" data-i18n="contactLocationLabel">Location</span><span data-i18n="contactLocationValue">Douala, Cameroon · remote</span></li>
           </ul>
-          <button class="btn btn-ghost" type="button" id="copy-email" data-email="martinsong564@gmail.com">Copy email <span aria-hidden="true">⧉</span></button>
+          <button class="btn btn-ghost" type="button" id="copy-email" data-email="martinsong564@gmail.com"><span data-i18n="copyEmail">Copy email</span> <span aria-hidden="true">⧉</span></button>
         </div>
         <form class="contact-form terminal-card reveal" id="contact-form" novalidate>
           <div class="terminal-top terminal-chrome"><span class="terminal-label">send_message.sh — ~/contact</span></div>
           <div class="form-body">
             <div class="field">
-              <label for="contact-name">Name</label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+              <label for="contact-name" data-i18n="formName">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" data-i18n-placeholder="formNamePlaceholder" required>
               <small class="field-error" id="error-name"></small>
             </div>
             <div class="field">
-              <label for="contact-email">Email</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <label for="contact-email" data-i18n="formEmail">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="formEmailPlaceholder" required>
               <small class="field-error" id="error-email"></small>
             </div>
             <div class="field">
-              <label for="contact-message">Message</label>
-              <textarea id="contact-message" name="message" rows="5" placeholder="What would you like to build?" required></textarea>
+              <label for="contact-message" data-i18n="formMessage">Message</label>
+              <textarea id="contact-message" name="message" rows="5" placeholder="What would you like to build?" data-i18n-placeholder="formMessagePlaceholder" required></textarea>
               <small class="field-error" id="error-message"></small>
             </div>
-            <button class="btn btn-primary" type="submit" id="submit-message">Send message <span aria-hidden="true">→</span></button>
-            <p class="form-note" id="form-note">Messages are delivered through Web3Forms when configured; otherwise your email client opens with the message ready to send.</p>
+            <button class="btn btn-primary" type="submit" id="submit-message"><span data-i18n="formSubmit">Send message</span> <span aria-hidden="true">→</span></button>
+            <p class="form-note" id="form-note" data-i18n="formNote">Messages are delivered through Web3Forms when configured; otherwise your email client opens with the message ready to send.</p>
           </div>
         </form>
       </div>
@@ -242,9 +248,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year"></span> Song Martin Ariel Eudes. Built with HTML/CSS/JS, deployed on Vercel.</p>
-      <p class="footer-meta">Last updated: 28 Nov 2026 · <a href="https://github.com/Layne237/portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
-      <a class="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      <p>© <span id="year"></span> <span data-i18n="footerBuilt">Song Martin Ariel Eudes. Built with HTML/CSS/JS, deployed on Vercel.</span></p>
+      <p class="footer-meta"><span data-i18n="lastUpdated">Last updated:</span> 28 Nov 2026 · <a href="https://github.com/Layne237/portfolio" target="_blank" rel="noopener noreferrer" data-i18n="sourceGithub">Source on GitHub</a></p>
+      <a class="back-to-top" href="#home"><span data-i18n="backToTop">Back to top</span> <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
@@ -252,7 +258,7 @@
     <div class="dialog-shell">
       <div class="dialog-top terminal-chrome">
         <span class="terminal-label" id="dialog-path">~/projects</span>
-        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close project details">×</button>
+        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close project details" data-i18n-aria="dialogClose">×</button>
       </div>
       <div class="dialog-body" id="dialog-body"></div>
     </div>

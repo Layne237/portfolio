@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 function storageGet(key) {
   try {
     return window.sessionStorage.getItem(key);
@@ -25,14 +27,14 @@ function initNavigation() {
     nav.classList.remove('is-open');
     toggle.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation menu');
+    toggle.setAttribute('aria-label', t('navOpen'));
   };
 
   toggle.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('is-open');
     toggle.classList.toggle('is-open', isOpen);
     toggle.setAttribute('aria-expanded', String(isOpen));
-    toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    toggle.setAttribute('aria-label', isOpen ? t('navClose') : t('navOpen'));
   });
 
   nav.addEventListener('click', (event) => {
@@ -45,6 +47,10 @@ function initNavigation() {
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeMenu();
+  });
+
+  window.addEventListener('portfolio:languagechange', () => {
+    toggle.setAttribute('aria-label', nav.classList.contains('is-open') ? t('navClose') : t('navOpen'));
   });
 
   const navLinks = Array.from(nav.querySelectorAll('[data-nav]'));
@@ -92,11 +98,7 @@ export function initBoot() {
   }
 
   boot.classList.add('is-active');
-  const lines = [
-    '[ ok ] connecting to portfolio core',
-    '[ ok ] loading projects, labs and journey',
-    '[ ok ] access granted — welcome'
-  ];
+  const lines = [t('boot1'), t('boot2'), t('boot3')];
   const timers = [];
   let finished = false;
 

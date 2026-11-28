@@ -10,6 +10,7 @@ A fast, single-page portfolio for **Song Martin Ariel Eudes**, built with plain 
 
 ## What is inside
 
+- **FR/EN switch** — language choice persisted in `localStorage`; it translates static UI, project cards, skills, labs, timeline, modal, form messages and SEO metadata.
 - **Boot screen** — short terminal sequence, once per session, skippable by click or key.
 - **Hero** — animated network canvas, rotating roles, CTAs, social links and an "open to internships" badge.
 - **About** — `whoami` terminal card, 80–120 word bio, education card and animated counters.
@@ -63,6 +64,7 @@ portfolio/
 │   └── responsive.css         # 360 / 768 / 1024 / 1440 px breakpoints
 └── js/
     ├── main.js                # bootstraps every module
+    ├── i18n.js                # EN/FR dictionary, toggle and DOM translation
     ├── data.js                # single source of content and site config
     ├── render.js              # builds cards, skills, labs, timeline, stats
     ├── boot.js                # boot screen, nav, scroll progress
@@ -122,6 +124,8 @@ Everything visible lives in [`js/data.js`](js/data.js). To add a project, append
 ```
 
 Use `statusType` values `completed`, `progress`, `submitted`, `concept` or `private`. Set `featured: false` to place the card in the archive grid. Use `repo: null` rather than inventing a URL; the UI renders a **Private** badge instead of a dead link. Commit with a Conventional Commit message such as `feat: add New Project` and push to `dev`, then merge into `main`.
+
+French copy lives in the `contentFr` export at the bottom of `js/data.js`; add the matching French fields there whenever you add a project, lab or timeline entry. Static labels and messages live in `js/i18n.js`. The EN/FR buttons in the navbar update `<html lang>`, page title, meta tags and every translated node without reloading.
 
 For the contact form, add a Web3Forms access key to `site.web3formsKey` in `js/data.js`. Until then the form opens the visitor's email client with the message prefilled; no message is silently lost.
 

@@ -1,57 +1,74 @@
-import { projects, filters } from './data.js';
+import { projects, filters, contentFr } from './data.js';
 import { escapeHtml } from './render.js';
+import { applyI18n, getLanguage, t } from './i18n.js';
+
+function localizedAttrs(en, fr = en) {
+  return `data-en="${escapeHtml(en)}" data-fr="${escapeHtml(fr)}"`;
+}
 
 function statusBadge(project) {
-  return `<span class="status-badge status-${escapeHtml(project.statusType)}">${escapeHtml(project.status)}</span>`;
+  const fr = contentFr.projects[project.id] || {};
+  return `<span class="status-badge status-${escapeHtml(project.statusType)}" ${localizedAttrs(project.status, fr.status || project.status)}>${escapeHtml(project.status)}</span>`;
+}
+
+function categoryFor(project, language) {
+  const category = project.categories.find((item) => item !== 'case-study') || 'case-study';
+  if (language === 'fr') return contentFr.filters[category] || category;
+  return filters.find((item) => item.id === category)?.label || category;
 }
 
 function detailLinks(project) {
   const links = [];
   if (project.repo) {
-    links.push(`<a class="btn btn-primary" href="${escapeHtml(project.repo)}" target="_blank" rel="noopener noreferrer">View repository ↗</a>`);
+    links.push(`<a class="btn btn-primary" href="${escapeHtml(project.repo)}" target="_blank" rel="noopener noreferrer">${t('dialogViewRepo')} ↗</a>`);
   }
   if (project.demo) {
-    links.push(`<a class="btn btn-ghost" href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer">Open live project ↗</a>`);
+    links.push(`<a class="btn btn-ghost" href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer">${t('dialogViewLive')} ↗</a>`);
   }
   if (!links.length) {
-    links.push('<span class="private-badge">Code and demo are private — details shared on request.</span>');
+    links.push(`<span class="private-badge">${t('dialogPrivate')}</span>`);
   }
   return links.join('');
 }
 
 function dialogMarkup(project) {
-  const category = project.categories.find((item) => item !== 'case-study') || 'case-study';
-  const label = filters.find((item) => item.id === category)?.label || 'Case study';
+  const fr = contentFr.projects[project.id] || {};
+  const labelEn = categoryFor(project, 'en');
+  const labelFr = categoryFor(project, 'fr');
+  const label = getLanguage() === 'fr' ? labelFr : labelEn;
+  const teamEn = project.team || 'Not disclosed';
+  const teamFr = fr.team || 'Non communiqué';
+  const features = fr.features || project.features;
   return `
     <div class="dialog-preview ${escapeHtml(project.art)}" aria-hidden="true">
       <span class="project-glyph">${escapeHtml(project.glyph)}</span>
-      <span class="dialog-preview-label">${escapeHtml(label)} / ${escapeHtml(project.title)}</span>
+      <span class="dialog-preview-label" ${localizedAttrs(`${labelEn} / ${project.title}`, `${labelFr} / ${project.title}`)}>${escapeHtml(labelEn)} / ${escapeHtml(project.title)}</span>
     </div>
     <div class="dialog-content">
       <div class="dialog-title-row">
         <div>
-          <p class="card-kicker">${escapeHtml(label)}</p>
+          <p class="card-kicker" ${localizedAttrs(labelEn, labelFr)}>${escapeHtml(labelEn)}</p>
           <h2 id="dialog-title">${escapeHtml(project.title)}</h2>
         </div>
         ${statusBadge(project)}
       </div>
-      <p class="dialog-pitch">${escapeHtml(project.pitch)}</p>
+      <p class="dialog-pitch" ${localizedAttrs(project.pitch, fr.pitch || project.pitch)}>${escapeHtml(project.pitch)}</p>
       <dl class="dialog-facts">
-        <div><dt>Problem solved</dt><dd>${escapeHtml(project.problem)}</dd></div>
-        <div><dt>My role</dt><dd>${escapeHtml(project.role)}</dd></div>
-        <div><dt>Team</dt><dd>${escapeHtml(project.team || 'Not disclosed')}</dd></div>
+        <div><dt data-i18n="dialogProblem">Problem solved</dt><dd ${localizedAttrs(project.problem, fr.problem || project.problem)}>${escapeHtml(project.problem)}</dd></div>
+        <div><dt data-i18n="dialogRole">My role</dt><dd ${localizedAttrs(project.role, fr.role || project.role)}>${escapeHtml(project.role)}</dd></div>
+        <div><dt data-i18n="dialogTeam">Team</dt><dd ${localizedAttrs(teamEn, teamFr)}>${escapeHtml(teamEn)}</dd></div>
       </dl>
       <div class="dialog-section">
-        <h3>Stack</h3>
+        <h3 data-i18n="dialogStack">Stack</h3>
         <ul class="chip-list">${project.stack.map((item) => `<li><span class="chip">${escapeHtml(item)}</span></li>`).join('')}</ul>
       </div>
       <div class="dialog-section">
-        <h3>Key features</h3>
-        <ul class="feature-list">${project.features.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        <h3 data-i18n="dialogFeatures">Key features</h3>
+        <ul class="feature-list">${project.features.map((item, index) => `<li ${localizedAttrs(item, features[index] || item)}>${escapeHtml(item)}</li>`).join('')}</ul>
       </div>
       <div class="dialog-section">
-        <h3>Screenshots</h3>
-        <p class="text-muted">Available on request for private work; public repositories show their own previews.</p>
+        <h3 data-i18n="dialogScreenshots">Screenshots</h3>
+        <p class="text-muted" data-i18n="dialogScreenshotsText">Available on request for private work; public repositories show their own previews.</p>
       </div>
       <div class="dialog-actions">${detailLinks(project)}</div>
     </div>`;
@@ -119,6 +136,7 @@ function initModal() {
     if (!project) return;
     lastFocused = document.activeElement;
     body.innerHTML = dialogMarkup(project);
+    applyI18n();
     path.textContent = `~/projects/${project.id}`;
     dialog.showModal();
     document.body.classList.add('modal-open');

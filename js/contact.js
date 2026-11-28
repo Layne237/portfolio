@@ -1,4 +1,5 @@
 import { site } from './data.js';
+import { t } from './i18n.js';
 
 function showToast(message) {
   const toast = document.getElementById('toast');
@@ -19,15 +20,15 @@ function validate(values) {
   setError('email', '');
   setError('message', '');
   if (!values.name.trim()) {
-    setError('name', 'Please enter your name.');
+    setError('name', t('errorName'));
     valid = false;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    setError('email', 'Please enter a valid email address.');
+    setError('email', t('errorEmail'));
     valid = false;
   }
   if (values.message.trim().length < 10) {
-    setError('message', 'Please write at least 10 characters.');
+    setError('message', t('errorMessage'));
     valid = false;
   }
   return valid;
@@ -43,8 +44,8 @@ async function sendMessage(values) {
   const note = document.getElementById('form-note');
   if (!site.web3formsKey) {
     mailtoFallback(values);
-    showToast('Your email client is opening with the message ready to send.');
-    if (note) note.textContent = 'Add a Web3Forms access key in js/data.js to submit directly from this page.';
+    showToast(t('toastFallback'));
+    if (note) note.textContent = t('noteFallback');
     return;
   }
 
@@ -59,12 +60,12 @@ async function sendMessage(values) {
     const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: payload });
     const result = await response.json();
     if (!response.ok || !result.success) throw new Error(result.message || 'Form service unavailable');
-    showToast('Message sent — thank you!');
-    if (note) note.textContent = 'Message delivered. I will reply as soon as I can.';
+    showToast(t('toastSent'));
+    if (note) note.textContent = t('noteSent');
   } catch {
     mailtoFallback(values);
-    showToast('Direct sending failed — your email client is opening instead.');
-    if (note) note.textContent = 'Using the email fallback while the form service is unavailable.';
+    showToast(t('toastDirectFailed'));
+    if (note) note.textContent = t('noteDirectUnavailable');
   }
 }
 
@@ -72,7 +73,7 @@ async function copyEmail(button) {
   const email = button.dataset.email || site.email;
   try {
     await navigator.clipboard.writeText(email);
-    showToast('Email copied to clipboard.');
+    showToast(t('toastCopied'));
   } catch {
     const input = document.createElement('textarea');
     input.value = email;
@@ -83,7 +84,7 @@ async function copyEmail(button) {
     input.select();
     document.execCommand('copy');
     input.remove();
-    showToast('Email copied to clipboard.');
+    showToast(t('toastCopied'));
   }
 }
 
@@ -102,17 +103,17 @@ export function initContact() {
       message: form.elements.message.value
     };
     if (!validate(values)) {
-      showToast('Please check the highlighted fields.');
+      showToast(t('toastValidation'));
       return;
     }
     if (button) {
       button.disabled = true;
-      button.textContent = 'Sending…';
+      button.textContent = t('sending');
     }
     await sendMessage(values);
     if (button) {
       button.disabled = false;
-      button.innerHTML = 'Send message <span aria-hidden="true">→</span>';
+      button.innerHTML = `<span data-i18n="formSubmit">${t('formSubmit')}</span> <span aria-hidden="true">→</span>`;
     }
     form.reset();
   });

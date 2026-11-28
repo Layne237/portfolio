@@ -553,3 +553,301 @@ export const timeline = [
     tag: 'Speaking'
   }
 ];
+
+export const contentFr = {
+  site: {
+    title: 'Développeur full-stack & mobile · Cloud & Sécurité',
+    positioning: 'Développeur full-stack et mobile qui construit des produits sécurisés, prêts pour le cloud, pour l’Afrique.',
+    description: 'Portfolio de Song Martin Ariel Eudes : produits Flutter et web, projets IA, labs cloud et sécurité, et un historique clair des rôles et résultats.',
+    about: 'Je suis Song Martin Ariel Eudes, étudiant en dernière année de B.Tech en génie informatique à l’IUC Douala et développeur full-stack et mobile avec une approche cloud et sécurité. Je construis avec Flutter, React, Next.js et Python, de TNET TRACK, une application de stage défendue en novembre 2026, à FloodSight pour NASA Space Apps et TourisKam AI pour MINTOUL JMT2026. Je travaille aussi sur l’infrastructure avec Docker, NGINX, AWS EC2 et Wazuh. Aux côtés de BioLoop Africa, j’ai dirigé de petites équipes et documenté des déploiements sans surestimer mon rôle. Ouvert aux stages, aux missions freelance et aux équipes de hackathon, à distance ou à Douala.',
+    roles: [
+      'Développeur full-stack',
+      'Développeur mobile',
+      'Développeur cloud & sécurité',
+      'Des produits pour l’Afrique'
+    ],
+    stats: ['Projets réalisés', 'Concours participés', 'Équipes dirigées', 'Technologies utilisées']
+  },
+  filters: {
+    all: 'Tous',
+    web: 'Web',
+    mobile: 'Mobile',
+    cloud: 'Cloud & Sécurité',
+    ai: 'IA',
+    hackathon: 'Hackathon',
+    'case-study': 'Étude de cas'
+  },
+  evidence: {
+    Practical: 'Pratique',
+    Academic: 'Académique',
+    Learning: 'En apprentissage'
+  },
+  projects: {
+    'tnet-track': {
+      pitch: 'Application de stage pour les opérations de terrain de THE NET.',
+      problem: 'Les informations de terrain étaient dispersées dans un suivi manuel ; le stage nécessitait un parcours mobile unique.',
+      role: 'Développeur stagiaire, THE NET',
+      team: null,
+      features: ['Interface mobile de suivi', 'Gestion d’état avec Riverpod', 'Données Firebase', 'Défendue le 21 nov. 2026'],
+      status: 'En cours · défendue le 21 nov. 2026'
+    },
+    floodsight: {
+      pitch: 'Concept NASA Space Apps pour la surveillance des inondations avec les données NISAR SAR.',
+      problem: 'Les signaux satellites doivent passer par un pipeline clair avant d’être utiles aux équipes d’intervention.',
+      role: 'Membre 2 — pipeline de données, Lions Roar Labs',
+      team: '5 membres',
+      features: ['Ingestion des données SAR', 'Préparation des données pour l’analyse', 'Travail en équipe via Git', 'Soumis à NASA Space Apps 2026'],
+      status: 'Soumis · NASA Space Apps 2026'
+    },
+    'touriskam-ai': {
+      pitch: 'Prototype d’assistant voyage WhatsApp basé sur la recherche et une base Supabase.',
+      problem: 'Les visiteurs posent des questions pratiques à partir de nombreuses sources ; une conversation unique centralise les réponses.',
+      role: 'Piste Supabase / base de données',
+      team: '4 membres',
+      features: ['Construction de la base de connaissances', 'Connexion de la recherche aux réponses', 'Travail en équipe de quatre', 'Soumis à MINTOUL JMT2026'],
+      status: 'Soumis · MINTOUL JMT2026'
+    },
+    'cloud-idps': {
+      pitch: 'Prototype de détection d’intrusion avec coordination chiffrée et services Django.',
+      problem: 'Un environnement de laboratoire était nécessaire pour étudier les événements de détection et les échanges sécurisés entre services.',
+      role: 'Membre 1 — infrastructure, DevOps et intégration',
+      team: 'Effectif non communiqué',
+      features: ['Infrastructure cloud', 'Intégration des services de détection', 'Échange de clés Diffie-Hellman', 'Prototype implémenté ; déploiement non confirmé'],
+      status: 'Implémenté · déploiement non confirmé'
+    },
+    campuspulse: {
+      pitch: 'Application web d’événements campus construite avec React et Supabase.',
+      problem: 'Les équipes étudiantes avaient besoin d’un lieu unique pour coordonner événements et annonces.',
+      role: 'Chef d’équipe',
+      team: '5 membres',
+      features: ['Direction d’une équipe de cinq', 'Construction de la phase 1', 'Données Supabase', 'Présentation avec un retour positif du jury'],
+      status: 'Phase 1 présentée · avis positif du jury'
+    },
+    osec: {
+      pitch: 'Prototype mobile construit avec Flutter et Supabase.',
+      problem: 'L’équipe avait besoin d’une base mobile testable avec des données applicatives gérées.',
+      role: 'Développeur mobile',
+      team: '4 membres',
+      features: ['Interface Flutter', 'Intégration des données Supabase', 'Travail en équipe de quatre', 'Développement actif'],
+      status: 'En cours'
+    },
+    'fin-bank-pro': {
+      pitch: 'Prototype bancaire Android utilisant MVVM et Retrofit.',
+      problem: 'Un client mobile structuré était nécessaire pour explorer les flux de données distants dans un contexte bancaire.',
+      role: 'Non communiqué',
+      team: null,
+      features: ['Client Android', 'Architecture MVVM', 'Couche API Retrofit', 'Données en base'],
+      status: 'Privé'
+    },
+    'pij-case-study': {
+      pitch: 'Étude de cas de support production sur une plateforme Next.js avec Supabase Edge Functions.',
+      problem: 'Une plateforme en production nécessitait un débogage soigné et une documentation claire sans exposer le code privé.',
+      role: 'Débogage et documentation, DevLift',
+      team: null,
+      features: ['Analyse des incidents production', 'Documentation des correctifs et flux', 'Travail avec les edge functions', 'En production'],
+      status: 'En production · code privé'
+    },
+    'home-service-platform': {
+      pitch: 'Plateforme de réservation de services construite avec une architecture PHP MVC et MySQL.',
+      problem: 'Clients et prestataires avaient besoin d’un moyen simple de publier et réserver des services à domicile.',
+      role: 'Non communiqué',
+      team: null,
+      features: ['Liste de services', 'Parcours de réservation', 'Données MySQL'],
+      status: 'Terminé'
+    },
+    'school-event-dispenser': {
+      pitch: 'Application React Native de diffusion d’informations sur les événements scolaires.',
+      problem: 'Les mises à jour étaient difficiles à trouver ; l’application offre un point d’accès unique aux étudiants.',
+      role: 'Non communiqué',
+      team: null,
+      features: ['Fil d’événements', 'Interface mobile', 'Données Supabase'],
+      status: 'Terminé'
+    },
+    studentmanager: {
+      pitch: 'API de gestion étudiante adossée à MySQL sur AWS RDS.',
+      problem: 'Les données étudiantes nécessitaient une API structurée avec une base gérée.',
+      role: 'Non communiqué',
+      team: null,
+      features: ['API REST', 'Dossiers étudiants', 'Base RDS gérée'],
+      status: 'Terminé'
+    },
+    'agt-todo': {
+      pitch: 'Gestionnaire de tâches léger en JavaScript natif.',
+      problem: 'Un petit outil sans dépendance pour suivre les tâches quotidiennes.',
+      role: 'Non communiqué',
+      team: null,
+      features: ['Liste de tâches', 'État local', 'Aucune étape de build'],
+      status: 'Terminé'
+    },
+    'snake-beat-game': {
+      pitch: 'Expérience de jeu navigateur avec Node.js et l’API Gemini.',
+      problem: 'Explorer comment un contenu généré peut transformer une boucle d’arcade classique.',
+      role: 'Non communiqué',
+      team: null,
+      features: ['Gameplay façon Snake', 'Contenu piloté par API', 'Diffusion navigateur'],
+      status: 'Terminé'
+    },
+    'devops-9-marketplace': {
+      pitch: 'Concept de marché direct entre agriculteurs et acheteurs.',
+      problem: 'Producteurs et acheteurs ont besoin d’un chemin plus clair pour s’accorder sur l’offre et le prix.',
+      role: 'Chef d’équipe',
+      team: 'Petite équipe',
+      features: ['Définition du concept', 'Coordination de l’équipe', 'Présentation au jury'],
+      status: 'Concept'
+    },
+    lefax: {
+      pitch: 'Produit IA de préparation aux examens livré dans un cadre stakeholder.',
+      problem: 'Les étudiants ont besoin d’exercices ciblés avant les examens.',
+      role: 'Partie prenante de la livraison',
+      team: null,
+      features: ['Périmètre de préparation', 'Livraison stakeholder', 'Revue produit'],
+      status: 'Livré'
+    },
+    verix: {
+      pitch: 'Concept de vérification d’impact IA au stade de la conception.',
+      problem: 'Les affirmations sur l’impact de l’IA nécessitent un processus de vérification plus clair.',
+      role: 'Non communiqué',
+      team: null,
+      features: ['Processus de vérification', 'Phase de conception', 'Critères d’impact'],
+      status: 'En conception'
+    },
+    'm2b-trading-system': {
+      pitch: 'Système de trading MQL5 organisé autour d’un moteur de notation à huit modules.',
+      problem: 'Les signaux de trading avaient besoin d’une notation répétable avant l’exécution.',
+      role: 'Étude de cas privée',
+      team: null,
+      features: ['Huit modules de notation', 'Signaux basés sur des règles', 'Code privé'],
+      status: 'Privé'
+    },
+    'mt5-execution-agent': {
+      pitch: 'Service d’exécution FastAPI hébergé sur EC2 derrière un Cloudflare Tunnel.',
+      problem: 'Un agent d’exécution privé avait besoin d’un chemin sécurisé entre le terminal de trading et le service.',
+      role: 'Étude de cas privée',
+      team: null,
+      features: ['Service FastAPI', 'Déploiement EC2', 'Accès via tunnel', 'Code privé'],
+      status: 'Privé'
+    }
+  },
+  skills: {
+    Mobile: {
+      name: 'Mobile',
+      items: {
+        'React Native': { name: 'React Native', usedIn: 'School Event Information Dispenser' },
+        'Java & Android': { name: 'Java et Android', usedIn: 'FIN-BANK-PRO' },
+        'MVVM & Retrofit': { name: 'MVVM et Retrofit', usedIn: 'FIN-BANK-PRO' }
+      }
+    },
+    Web: {
+      name: 'Web',
+      items: {
+        'HTML5 & CSS3': { name: 'HTML5 et CSS3', usedIn: 'AGT-TODO, ce portfolio' },
+        JavaScript: { name: 'JavaScript', usedIn: 'AGT-TODO, ce portfolio' },
+        'PHP MVC & MySQL': { name: 'PHP MVC et MySQL', usedIn: 'Home Service Platform, StudentManager' },
+        'REST API': { name: 'API REST', usedIn: 'StudentManager, agent MT5' }
+      }
+    },
+    'Cloud & Security': {
+      name: 'Cloud & Sécurité',
+      items: {
+        'AWS EC2 & RDS': { name: 'AWS EC2 et RDS', usedIn: 'Cloud IDPS, StudentManager, agent MT5' },
+        'Docker & NGINX': { name: 'Docker et NGINX', usedIn: 'Lab Docker/NGINX' },
+        'Wazuh & Sophos Central': { name: 'Wazuh et Sophos Central', usedIn: 'Documentation sécurité et lab EDR' },
+        'DMZ design': { name: 'Conception DMZ', usedIn: 'Lab réseau et proposition' },
+        'Python & Django': { name: 'Python et Django', usedIn: 'Cloud IDPS, FloodSight' }
+      }
+    },
+    'AI & Data': {
+      name: 'IA & Données',
+      items: {
+        'Python data pipelines': { name: 'Pipelines de données Python', usedIn: 'FloodSight' },
+        'NISAR SAR data': { name: 'Données NISAR SAR', usedIn: 'FloodSight' },
+        'RAG & LLM': { name: 'RAG et LLM', usedIn: 'TourisKam AI' },
+        'Gemini API': { name: 'API Gemini', usedIn: 'Snake Beat Game' },
+        'MQL5 scoring engine': { name: 'Moteur de scoring MQL5', usedIn: 'Étude de cas M2B' }
+      }
+    },
+    'Tools & Fundamentals': {
+      name: 'Outils et bases',
+      items: {
+        'Git & GitHub': { name: 'Git et GitHub', usedIn: 'Tous les projets publics' },
+        'GNS3, PRTG & Cacti': { name: 'GNS3, PRTG et Cacti', usedIn: 'Lab de supervision' },
+        'C programming': { name: 'Programmation C', usedIn: 'Cours' }
+      }
+    }
+  },
+  labs: {
+    'docker-nginx': {
+      title: 'Docker / NGINX',
+      summary: 'Conteneurisation d’un service web et publication de l’image sur Docker Hub.',
+      outcome: 'Déploiement local reproductible'
+    },
+    'hyperv-network': {
+      title: 'Hyper-V LabNet / LabNAT',
+      summary: 'Construction d’un réseau virtuel isolé avec des segments interne et NAT distincts.',
+      outcome: 'Routage et segmentation pratiques'
+    },
+    'aws-ec2': {
+      title: 'AWS EC2 + SSH',
+      summary: 'Provisionnement d’une instance cloud et sécurisation de l’accès administratif en SSH.',
+      outcome: 'Opérations cloud concrètes'
+    },
+    'dmz-design': {
+      title: 'Conception DMZ',
+      summary: 'Conception d’une zone démilitarisée pour séparer les services publics des systèmes internes.',
+      outcome: 'Exercice d’architecture sécurité'
+    },
+    'wazuh-edr': {
+      title: 'Wazuh EDR',
+      summary: 'Déploiement de la détection et de la supervision sur une machine VMware Fusion.',
+      outcome: 'Alertes et analyse des journaux'
+    },
+    'gns3-monitoring': {
+      title: 'Supervision GNS3',
+      summary: 'Simulation d’un réseau routé et observation de la santé des équipements avec PRTG et Cacti.',
+      outcome: 'Topologie et supervision'
+    },
+    'multisite-network': {
+      title: 'Réseau multi-sites pour restaurant',
+      summary: 'Proposition d’architecture réseau pour plusieurs sites sans nommer le client.',
+      outcome: 'Conception client anonymisée'
+    }
+  },
+  timeline: {
+    'the-net-internship': {
+      title: 'Défense de TNET TRACK',
+      org: 'Stage THE NET',
+      description: 'Défense de l’application Flutter et Firebase développée pendant le stage.',
+      tag: 'Stage'
+    },
+    'nasa-space-apps': {
+      title: 'FloodSight soumis',
+      org: 'NASA Space Apps',
+      description: 'Travail sur le pipeline de données NISAR SAR avec Lions Roar Labs, en tant que membre 2 sur cinq.',
+      tag: 'Hackathon'
+    },
+    'mintoul-jmt': {
+      title: 'TourisKam AI soumis',
+      org: 'MINTOUL JMT2026',
+      description: 'Responsable de la piste Supabase et base de données pour un prototype WhatsApp, RAG et LLM à quatre membres.',
+      tag: 'Concours'
+    },
+    'devops-9': {
+      title: 'Concept de marché agriculteur–acheteur',
+      org: 'DevOps 9',
+      description: 'Direction d’une petite équipe pour le concept et la présentation au jury d’un marché direct.',
+      tag: 'Leadership'
+    },
+    'aws-community-day': {
+      title: 'AWS Student Community Day',
+      org: 'Événement communautaire',
+      description: 'Participation à des sessions cloud et à des discussions pratiques avec d’autres étudiants.',
+      tag: 'Communauté'
+    },
+    'technical-talk': {
+      title: 'Présentation technique',
+      org: 'Communauté étudiante',
+      description: 'Présentation de travaux pratiques de sécurité et d’infrastructure à un public étudiant.',
+      tag: 'Prise de parole'
+    }
+  }
+};

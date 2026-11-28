@@ -1,3 +1,4 @@
+import { initI18n, applyI18n } from './i18n.js';
 import { initBoot } from './boot.js';
 import { initParticles } from './particles.js';
 import { initTyping } from './typing.js';
@@ -9,8 +10,10 @@ import { initContact } from './contact.js';
 document.documentElement.classList.add('js-ready');
 
 document.addEventListener('DOMContentLoaded', () => {
-  initBoot();
+  initI18n();
   renderAll();
+  applyI18n();
+  initBoot();
   initParticles();
   initTyping();
   initReveal();

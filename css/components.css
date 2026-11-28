@@ -190,6 +190,45 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.18rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: rgba(17, 24, 35, 0.7);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.language-switch button {
+  min-width: 34px;
+  padding: 0.28rem 0.45rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  transition: background var(--transition), color var(--transition);
+}
+
+.language-switch button:hover {
+  color: var(--text);
+}
+
+.language-switch button.is-active {
+  background: var(--primary);
+  color: #04141a;
+}
+
+.language-switch > span {
+  color: var(--border);
+}
+
 .scroll-progress {
   position: absolute;
   bottom: -1px;
